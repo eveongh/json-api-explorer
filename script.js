@@ -1,10 +1,33 @@
 // so much empty
+const postList = document.getElementById("postList");
 
 //TODO #1: Fetch and Display Posts
 
 //TODO #1A: Use fetch() to retrieve a list of posts from https://jsonplaceholder.typicode.com/posts
+async function getPosts() {
+    const url = "https://jsonplaceholder.typicode.com/posts";
+    
+    try {
+        const response = await fetch(url);
+    
 //TODO #1B: Convert the response to JSON
+    const result = await response.json();
+    console.log(result);
+
 //TODO #1C: Dynamically render the post titles and bodies inside the #postList div
+result.forEach(post =>{
+    postList.innerHTML += `
+    <h3>${post.title}</h3>
+    <p>${post.body}</p>`;
+    });
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+
+getPosts();
 
 //TODO #2: Create and Send a New Post
 
